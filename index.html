@@ -3,9 +3,13 @@
   <head>
     <meta charset="utf-8">
     <script>
-      if (Date.now() >= Date.parse("2026-12-31T23:00:00+09:00")) {
-        location.replace("closed.html");
+      const closureTime = Date.parse("2026-12-31T23:00:00+09:00");
+      function checkClosure() {
+        if (Date.now() >= closureTime) location.replace("closed.html");
       }
+      checkClosure();
+      setInterval(checkClosure, 1000);
+      document.addEventListener("visibilitychange", checkClosure);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ペイフォワードキャンペーン 第2弾 延長版</title>
